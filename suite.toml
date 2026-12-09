@@ -1,0 +1,60 @@
+suite_id = "lcars-e"
+name = "gtex62-lcars-e"
+version = "0.1.0"
+core_requirement = ">=1.0,<2.0"
+
+[repo]
+layout = "core-native"
+
+[entrypoints]
+theme_dir   = "theme"
+lua_dir     = "lua"
+widgets_dir = "widgets"
+scripts_dir = "scripts"
+
+[assets]
+docs_dir          = "docs"
+shared_assets_dir = "../gtex62-shared-assets"
+fonts_dir         = "../gtex62-shared-assets/fonts"
+icons_dir         = "../gtex62-shared-assets/icons"
+wallpapers_dir    = "../gtex62-shared-assets/wallpapers"
+
+[theme]
+default_palette = "lcars_default"
+palette_catalog = "theme/lcars-palettes.lua"
+palette_format  = "tone-ladder"
+# No palette_catalog_syntax: core has no extractor for the tone-ladder shape, so
+# scripts/start-conky.sh prompts for mode and palette itself.
+
+[launch]
+companion = false
+
+# Order matters: the core refresh loops watch the first instance, and the globe
+# window waits a second so it stacks above the main one.
+[[instances.chassis]]
+id          = "main"
+conf        = "widgets/lcars-main.conky.conf"
+description = "The LCARS chassis: Operations, Central Core and Environmental"
+
+[[instances.standalone]]
+id          = "globe"
+conf        = "widgets/lcars-globe.conky.conf"
+description = "Rotating Earth and orbit ring, drawn over the environment housing"
+
+[data]
+# Documentation only. The binding file (suites/lcars-e.toml) is what the core
+# launcher reads. Keep the two lists in step. See docs/phase1-decisions.md.
+domains = [
+  "time",
+  "system",
+  "network",
+  "net",
+  "connectivity",
+  "calendar",
+  "orb",
+  "weather",
+  "aviation",
+  "air",
+  "solar",
+  "pfsense",
+]
